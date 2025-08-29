@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./src/output.css">
+    <style>
+        
+    .checkbox-container {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .circle-path {
+      stroke: url(#grad);
+      stroke-width: 14;
+      fill: none;
+      stroke-dasharray: 565;
+      stroke-dashoffset: 170; /* ~30% gap */
+      transition: stroke-dashoffset 0.4s ease;
+      transform: rotate(180deg); /* flips the arc */
+      transform-origin: center;
+    }
+
+    .checkmark-path {
+      stroke: url(#grad);
+      stroke-width: 14;
+      fill: none;
+      stroke-dasharray: 90;
+      stroke-dashoffset: 90;
+      transition: stroke-dashoffset 0.4s ease;
+    }
+
+    input[type="checkbox"]:checked ~ svg .checkmark-path {
+      stroke-dashoffset: 0;
+    }
+
+    input[type="checkbox"]:checked ~ svg .circle-path {
+      stroke-dashoffset: 0;
+    }
+    .checkbox-wrapper {
+      position: relative;
+      width: 60px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .custom-checkbox {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 60px;
+      height: 30px;
+      background: transparent;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      box-sizing: border-box;
+    }
+
+    .circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00bfff, #0077ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .checkmark {
+      width: 12px;
+      height: 12px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .dash {
+      width: 20px;
+      height: 4px;
+      background: linear-gradient(135deg, #00bfff, #0077ff);
+      border-radius: 2px;
+      transition: opacity 0.3s ease;
+    }
+
+    input[type="checkbox"]:checked + .custom-checkbox .checkmark {
+      opacity: 1;
+    }
+
+    input[type="checkbox"]:checked + .custom-checkbox .dash {
+      opacity: 0;
+    }
+
+    input[type="checkbox"]:checked + .custom-checkbox .circle {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+    <header class="text-white" style="background-image: url(./Фон.png);height: 100vh; background-attachment: fixed;">
+        <nav class="flex justify-between p-10 items-center">
+            <img src="./Слой 2.png" alt="">
+            <div class="flex gap-2 items-center xs:hidden xl:block">
+                <img src="./icons8_phone_2 1.png" alt="">
+                <h1>+ 82 (10) 7526-9192 </h1>
+            </div>
+        </nav>
+        <section class="flex justify-between items-center xl:p-20">
+            <aside class="flex flex-col gap-5 ">
+                <p>Добро пожаловать в онлайн школу </p>
+                <h1 class="text-8xl bg-clip-text from-[#FFFFFF] to-[#1A3031]">VeraVla edu!</h1>
+                <p>Переквалифицируйся в разработчика искусственного интеллекта <br> и получи высокооплачиваемую работу    </p>
+                <div class="flex items-center gap-5">
+                    <div class="w-[71px] h-[71px]  bg-[#1F4D606E] rounded-2xl  gap-5flex justify-center items-center">
+                        <img src="./Vector (20).png">
+                    </div>
+                    <div>
+                        <h1>Мы обучаем с гарантией! </h1>
+                        <p class="text-[#00E0FF]"> 
+                        Первый месяц действует гарантия 100% возврата <br> 
+                        денег, если тебя не устроят наши курсы</p>
+                    </div>
+                </div>
+                <button class="w-[300px] xl:w-[479px] h-[60px] rounded-[9px] bg-gradient-to-b from-[#03E1FFA8] to-[#13CDC2]">Записаться на ознакомительный вебинар</button>
+            </aside>
+        </section>
+    </header>
+    <main>
+        <div class="bg-gradient-to-r from-[#022335] to-[#0C373D] h-[250vh] xl:h-[150vh]">
+            <section class="text-white  xl:p-20 xl:text-8xl">
+                <h1><span class="text-[#00E0FF]">7 причин </span> <br> почему именно мы? </h1>
+            </section>
+            <section class="text-white flex justify-center gap-5 mt-[100px] flex-col xl:flex-row">
+                <article class="w-[285px] h-[226px] bg-[#1F4D606E] border-2 border-[#49B9E8] flex flex-col p-10 justify-evenly rounded-2xl  gap-5">
+                    <img src="./icons8_manager 1 (1).png" class="w-[50px] h-[50px]">
+                    <p>Ты станешь <br> востребованным <br> специалистом в области <br> искусственного интеллекта</p>
+                </article>
+                <article class="w-[285px] h-[226px] bg-[#1F4D606E] border-2 border-[#49B9E8] flex flex-col p-10 justify-evenly rounded-2xl  gap-5">
+                    <img src="./icons8_blockchain_technology 1.png" class="w-[50px] h-[50px]">
+                    <p>Будешь создавать свои модели искусственного интеллекта на языке программирования Python</p>
+                </article>
+                <article class="w-[285px] h-[226px] bg-[#1F4D606E] border-2 border-[#49B9E8] flex flex-col p-10 justify-evenly rounded-2xl  gap-5">
+                    <img src="./icons8_web_design 1.png" class="w-[50px] h-[50px]">
+                    <p>Сумеешь создавать программы, связанные <br> 
+                    с компьютерным зрением и нейронными сетями.</p>
+                </article>
+                <article class="w-[285px] h-[226px] bg-[#1F4D606E] border-2 border-[#49B9E8] flex flex-col p-10 justify-evenly rounded-2xl  gap-5">
+                    <img src="./icons8_survey 1.png" class="w-[50px] h-[50px]">
+                    <p>Мы обучаем только тому, что тебе пригодится <br>
+                    во время работы!</p>
+                </article>
+            </section>
+            <section class="text-white flex justify-center gap-5 mt-10 flex-col xl:flex-row">
+                <article class="w-[387px] h-[217px] bg-[#1F4D606E] border-2 border-[#49B9E8] flex flex-col p-10 justify-evenly rounded-2xl  gap-5">
+                    <img src="./icons8_people 1.png" class="w-[50px] h-[50px]">
+                    <p>Ты найдешь единомышленников, <br> 
+                    с которыми сможешь создавать свои проекты</p>
+                </article>
+                <article class="w-[387px] h-[217px] bg-[#1F4D606E] border-2 border-[#49B9E8] flex flex-col p-10 justify-evenly rounded-2xl  gap-5">
+                    <img src="./icons8_people 1.png" class="w-[50px] h-[50px]">
+                    <p>Ты найдешь единомышленников, <br> 
+                    с которыми сможешь создавать свои проекты</p>
+                </article>
+                <article class="w-[387px] h-[217px] bg-[#1F4D606E] border-2 border-[#49B9E8] flex flex-col p-10 justify-evenly rounded-2xl  gap-5">
+                    <img src="./icons8_people 1.png" class="w-[50px] h-[50px]">
+                    <p>Ты найдешь единомышленников, <br> 
+                    с которыми сможешь создавать свои проекты</p>
+                </article>
+            </section>
+        </div>
+        <section class="bg-gradient-to-r from-[#022335] to-[#043A41] text-white flex justify-between items-center flex-col xl:flex-row">
+            <aside class="flex flex-col gap-5">
+                <h1 class="text-4xl"><span class="text-[#3EC6FF]">Искусственный <br> интеллект </span>- это круто? </h1>
+                <div class="flex items-center">
+                      <label class="checkbox-wrapper">
+                      <input type="checkbox" id="styledCheckbox">
+                      <div class="custom-checkbox">
+                        <div class="circle">
+                          <div class="checkmark"></div>
+                        </div>
+                        <div class="dash"></div>
+                      </div>
+                     </label>
+                     <p class="w-[300px] xl:w-[559px]">На данный момент только в Южной Корее ищут 10,000 специалистов в области AI!</p>
+                </div>
+                <div class="flex items-center">
+                      <label class="checkbox-wrapper">
+                      <input type="checkbox" id="styledCheckbox">
+                      <div class="custom-checkbox">
+                        <div class="circle">
+                          <div class="checkmark"></div>
+                        </div>
+                        <div class="dash"></div>
+                      </div>
+                     </label>
+                     <p class="w-[300px] xl:w-[559px]">Младшие разработчики искусственного интеллекта без опыта работы могут получать в Южной Корее 60,000,000 вон (51,000$) в год. Специалист со средним стажем работы может получать уже около 100,000,000 вон (85,000$) в год.</p>
+                </div>
+                <div class="flex items-center">
+                      <label class="checkbox-wrapper">
+                      <input type="checkbox" id="styledCheckbox">
+                      <div class="custom-checkbox">
+                        <div class="circle">
+                          <div class="checkmark"></div>
+                        </div>
+                        <div class="dash"></div>
+                      </div>
+                     </label>
+                     <p class="w-[300px] xl:w-[559px]">В США уровень зарплат ещё выше! Младший специалист без опыта работы получает в среднем 93,000$ в год. А инженер со средним стажем работы получает уже больше 140,000$ в год!</p>
+                </div>
+                <div class="flex items-center">
+                      <label class="checkbox-wrapper">
+                      <input type="checkbox" id="styledCheckbox">
+                      <div class="custom-checkbox">
+                        <div class="circle">
+                          <div class="checkmark"></div>
+                        </div>
+                        <div class="dash"></div>
+                      </div>
+                     </label>
+                     <p class="w-[300px] xl:w-[559px]">А самое вкусное то, что твоя зарплата будет расти вместе 
+                      с твоими навыками. Стаж не так важен.</p>
+                </div>
+                 <button class="w-[300px] xl:w-[479px] h-[60px] rounded-[9px] bg-gradient-to-b from-[#03E1FFA8] to-[#13CDC2]">Записаться на ознакомительный вебинар</button>
+            </aside>
+            <img src="./ai_artificial_intelligence_ml_machine_learning_vector_by_kohb_gettyimages_1146634284-100817775-large 1.png" class="xl:w-[737px] xl:h-[525px] w-[390px] h-[350px]">
+        </section>
+        <div class="bg-gradient-to-r from-[#022335] to-[#0C373D] text-white">
+            <section class="text-6xl p-20">
+                <h1>Важно понимать что</h1>
+            </section>
+            <section class="justify-evenly flex overflow-auto gap-40 xl:flex-row">
+                <article class="flex  items-center gap-10">
+                    <img src="./Rectangle 4 (2).png" alt="">
+                    <p class="w-[263px] text-[16px]">Искусственный интеллект - 
+                        это не одна дисциплина, как думают многие, а совокупность различных между собой направлений.</p>
+                    </article>
+                    <article class="flex  items-center gap-10">
+                        <img src="./Rectangle 4 (3).png" alt="">
+                        <p class="w-[263px] text-[16px]">Искусственный интеллект - 
+                            это не одна дисциплина, как думают многие, а совокупность различных между собой направлений.</p>
+                        </article>
+                    </section>
+                     <section class="justify-evenly flex overflow-auto gap-40 xl:gap-0">
+                <article class="flex  items-center gap-10">
+                    <p class="w-[263px] text-[16px]">Искусственный интеллект - 
+                        это не одна дисциплина, как думают многие, а совокупность различных между собой направлений.</p>
+                        <img src="./Rectangle 4 (4).png" alt="">
+                    </article>
+                    <article class="flex  items-center gap-10">
+                        <p class="w-[263px] text-[16px]">Искусственный интеллект - 
+                            это не одна дисциплина, как думают многие, а совокупность различных между собой направлений.</p>
+                            <img src="./Rectangle 4 (5).png" alt="">
+                        </article>
+                    </section>
+                </div>
+                <section style="background-image: url(./Фон\ \(1\).png);background-size: cover ;color: white;" class="flex flex-col  gap-10 p-10 h-[200vh]">
+                  <h1 class="text-6xl">Почему именно наш курс? <br> <span class="text-blue-400">Все просто! </span></h1>
+                  <div class="flex items-center gap-5">
+                      <div class="w-[100px]">
+                          <label class="checkbox-container">
+                              <input type="checkbox" id="fancyCheck" />
+                              <svg viewBox="0 0 160 160">
+                                  <defs>
+                                      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                          <stop offset="0%" stop-color="#00bcd4" />
+                                          <stop offset="100%" stop-color="#2196f3" />
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Arc rotated to shift gap to opposite side -->
+                                    <path class="circle-path" d="M80,10 A70,70 0 1,1 30,130" />
+                                    <!-- Checkmark -->
+                                    <path class="checkmark-path" d="M50,80 L70,100 L110,60" />
+                                </svg>
+                            </label>
+                        </div>
+                        <p class="w-[500px]">Объясняем сложные вещи простым и доходчивым языком.</p>
+                    </div>
+                    <div class="flex items-center gap-5">
+                      <div class="w-[100px]">
+                          <label class="checkbox-container">
+                              <input type="checkbox" id="fancyCheck" />
+                              <svg viewBox="0 0 160 160">
+                                  <defs>
+                                      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                          <stop offset="0%" stop-color="#00bcd4" />
+                                          <stop offset="100%" stop-color="#2196f3" />
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Arc rotated to shift gap to opposite side -->
+                                    <path class="circle-path" d="M80,10 A70,70 0 1,1 30,130" />
+                                    <!-- Checkmark -->
+                                    <path class="checkmark-path" d="M50,80 L70,100 L110,60" />
+                                </svg>
+                            </label>
+                        </div>
+                        <p class="w-[500px]">Обучаем не просто языку программирования, или одной какой-то дисциплине, мы обучаем полностью всей специальности.</p>
+                    </div>
+                    <div class="flex items-center gap-5">
+                      <div class="w-[100px]">
+                          <label class="checkbox-container">
+                              <input type="checkbox" id="fancyCheck" />
+                              <svg viewBox="0 0 160 160">
+                                  <defs>
+                                      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                          <stop offset="0%" stop-color="#00bcd4" />
+                                          <stop offset="100%" stop-color="#2196f3" />
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Arc rotated to shift gap to opposite side -->
+                                    <path class="circle-path" d="M80,10 A70,70 0 1,1 30,130" />
+                                    <!-- Checkmark -->
+                                    <path class="checkmark-path" d="M50,80 L70,100 L110,60" />
+                                </svg>
+                            </label>
+                        </div>
+                        <p class="w-[500px]">Ознакомляем с содержанием урока только в режиме реального времени. Ты сможешь сразу задать вопрос и тут же получить ответы. Мы всегда будем рядом. </p>
+                    </div>
+                    <div class="flex items-center gap-5">
+                      <div class="w-[100px]">
+                          <label class="checkbox-container">
+                              <input type="checkbox" id="fancyCheck" />
+                              <svg viewBox="0 0 160 160">
+                                  <defs>
+                                      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                          <stop offset="0%" stop-color="#00bcd4" />
+                                          <stop offset="100%" stop-color="#2196f3" />
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Arc rotated to shift gap to opposite side -->
+                                    <path class="circle-path" d="M80,10 A70,70 0 1,1 30,130" />
+                                    <!-- Checkmark -->
+                                    <path class="checkmark-path" d="M50,80 L70,100 L110,60" />
+                                </svg>
+                            </label>
+                        </div>
+                        <p class="w-[500px]">Обучение ведет ведущий и действующий специалист в области искусственного интеллекта в Южной Корее.</p>
+                    </div>
+                    <div class="flex items-center gap-5">
+                      <div class="w-[100px]">
+                          <label class="checkbox-container">
+                              <input type="checkbox" id="fancyCheck" />
+                              <svg viewBox="0 0 160 160">
+                                  <defs>
+                                      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                          <stop offset="0%" stop-color="#00bcd4" />
+                                          <stop offset="100%" stop-color="#2196f3" />
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Arc rotated to shift gap to opposite side -->
+                                    <path class="circle-path" d="M80,10 A70,70 0 1,1 30,130" />
+                                    <!-- Checkmark -->
+                                    <path class="checkmark-path" d="M50,80 L70,100 L110,60" />
+                                </svg>
+                            </label>
+                        </div>
+                        <p class="w-[500px]">Обучение проходит в группе по 15 человек, которая внутри делится на 3 команды, и каждая команда выполняет собственный проект. Таким образом, студенты смогут прочувствовать тонкости командной разработки, и уже на этапе обучения окунуться в рабочую атмосферу AI специалиста.</p>
+                    </div>
+                    <div>
+
+                        <button class="w-[300px] xl:w-[479px] h-[60px] rounded-[9px] bg-gradient-to-b from-[#03E1FFA8] to-[#13CDC2]">Записаться на ознакомительный вебинар</button>
+                    </div>
+                </section>
+                <section class="bg-gradient-to-r from-[#022335] to-[#0C373D] text-white flex flex-col gap-10 justify-center items-center h-[400vh] pt-[200px]" >
+                    <h1 class="text-6xl xl:mt-[100px]">Что я узнаю из этих курсов? </h1>
+                    <p>Полностью весь курс состоит из 3 частей</p>
+                    <div class="flex items-center justify-between w-[350px] xl:w-[1200px] h-[56px] bg-[#073447] p-10">
+                        <h1 class="w-[20px] h-[20px] rounded-[50%] bg-[#00E0FF]"></h1>
+                        <h1>AI - Junior Level.  Продолжительность 1 год </h1>
+                        <h1 class="w-[32px] h-[32px] rounded-1xl flex justify-center items-center bg-[#1F4D606E]">↑</h1>
+                    </div>
+                    <div class="flex flex-col ">
+                        <div class="flex items-center">
+                            <div class="w-[27px] h-[27px] rounded-[50%] bg-[#4ABCEC] flex justify-center items-center">
+                                <h1>1</h1>
+                            </div>
+                            <h1>Введение. </h1>
+                        </div>
+                        <p class="xl:w-[1000px] xl:pl-6">В этой секции, мы познакомимся с историей человека, который переквалифицировался в специалиста по искусственному интеллекту и отвечаем на вопрос: "Стоит ли это того, чтобы потратить 2 года на изучение искусственного интеллекта?" Также, мы разберём уроки, усвоенные специалистами, прошедших путь от младших до главных специалистов.</p>
+                    </div>
+                    <div class="flex flex-col ">
+                        <div class="flex items-center">
+                            <div class="w-[27px] h-[27px] rounded-[50%] bg-[#4ABCEC] flex justify-center items-center">
+                                <h1>2</h1>
+                            </div>
+                            <h1>Введение. </h1>
+                        </div>
+                        <p class="xl:w-[1000px] xl:pl-6">В этой секции, мы познакомимся с историей человека, который переквалифицировался в специалиста по искусственному интеллекту и отвечаем на вопрос: "Стоит ли это того, чтобы потратить 2 года на изучение искусственного интеллекта?" Также, мы разберём уроки, усвоенные специалистами, прошедших путь от младших до главных специалистов.</p>
+                    </div>
+                    <div class="flex flex-col ">
+                        <div class="flex items-center">
+                            <div class="w-[27px] h-[27px] rounded-[50%] bg-[#4ABCEC] flex justify-center items-center">
+                                <h1>3</h1>
+                            </div>
+                            <h1>Введение. </h1>
+                        </div>
+                        <p class="xl:w-[1000px] xl:pl-6">В этой секции, мы познакомимся с историей человека, который переквалифицировался в специалиста по искусственному интеллекту и отвечаем на вопрос: "Стоит ли это того, чтобы потратить 2 года на изучение искусственного интеллекта?" Также, мы разберём уроки, усвоенные специалистами, прошедших путь от младших до главных специалистов.</p>
+                    </div>
+                    <div class="flex flex-col ">
+                        <div class="flex items-center">
+                            <div class="w-[27px] h-[27px] rounded-[50%] bg-[#4ABCEC] flex justify-center items-center">
+                                <h1>4</h1>
+                            </div>
+                            <h1>Введение. </h1>
+                        </div>
+                        <p class="xl:w-[1000px] xl:pl-6">В этой секции, мы познакомимся с историей человека, который переквалифицировался в специалиста по искусственному интеллекту и отвечаем на вопрос: "Стоит ли это того, чтобы потратить 2 года на изучение искусственного интеллекта?" Также, мы разберём уроки, усвоенные специалистами, прошедших путь от младших до главных специалистов.</p>
+                    </div>
+                    <div class="flex flex-col ">
+                        <div class="flex items-center">
+                            <div class="w-[27px] h-[27px] rounded-[50%] bg-[#4ABCEC] flex justify-center items-center">
+                                <h1>5</h1>
+                            </div>
+                            <h1>Введение. </h1>
+                        </div>
+                        <p class="xl:w-[1000px] xl:pl-6">В этой секции, мы познакомимся с историей человека, который переквалифицировался в специалиста по искусственному интеллекту и отвечаем на вопрос: "Стоит ли это того, чтобы потратить 2 года на изучение искусственного интеллекта?" Также, мы разберём уроки, усвоенные специалистами, прошедших путь от младших до главных специалистов.</p>
+                    </div>
+                    <div class="flex flex-col ">
+                        <div class="flex items-center">
+                            <div class="w-[27px] h-[27px] rounded-[50%] bg-[#4ABCEC] flex justify-center items-center">
+                                <h1>6</h1>
+                            </div>
+                            <h1>Введение. </h1>
+                        </div>
+                        <p class="xl:w-[1000px] xl:pl-6">В этой секции, мы познакомимся с историей человека, который переквалифицировался в специалиста по искусственному интеллекту и отвечаем на вопрос: "Стоит ли это того, чтобы потратить 2 года на изучение искусственного интеллекта?" Также, мы разберём уроки, усвоенные специалистами, прошедших путь от младших до главных специалистов.</p>
+                    </div>
+                    <div class="flex flex-col ">
+                        <div class="flex items-center">
+                            <div class="w-[27px] h-[27px] rounded-[50%] bg-[#4ABCEC] flex justify-center items-center">
+                                <h1>7</h1>
+                            </div>
+                            <h1>Введение. </h1>
+                        </div>
+                        <p class="xl:w-[1000px] xl:pl-6">В этой секции, мы познакомимся с историей человека, который переквалифицировался в специалиста по искусственному интеллекту и отвечаем на вопрос: "Стоит ли это того, чтобы потратить 2 года на изучение искусственного интеллекта?" Также, мы разберём уроки, усвоенные специалистами, прошедших путь от младших до главных специалистов.</p>
+                    </div>
+                    <div class="flex flex-col ">
+                        <div class="flex items-center">
+                            <div class="w-[27px] h-[27px] rounded-[50%] bg-[#4ABCEC] flex justify-center items-center">
+                                <h1>8</h1>
+                            </div>
+                            <h1>Введение. </h1>
+                        </div>
+                        <p class="xl:w-[1000px] xl:pl-6">В этой секции, мы познакомимся с историей человека, который переквалифицировался в специалиста по искусственному интеллекту и отвечаем на вопрос: "Стоит ли это того, чтобы потратить 2 года на изучение искусственного интеллекта?" Также, мы разберём уроки, усвоенные специалистами, прошедших путь от младших до главных специалистов.</p>
+                    </div>
+                    <div class="flex flex-col ">
+                        <div class="flex items-center">
+                            <div class="w-[27px] h-[27px] rounded-[50%] bg-[#4ABCEC] flex justify-center items-center">
+                                <h1>9</h1>
+                            </div>
+                            <h1>Введение. </h1>
+                        </div>
+                        <p class="xl:w-[1000px] xl:pl-6">В этой секции, мы познакомимся с историей человека, который переквалифицировался в специалиста по искусственному интеллекту и отвечаем на вопрос: "Стоит ли это того, чтобы потратить 2 года на изучение искусственного интеллекта?" Также, мы разберём уроки, усвоенные специалистами, прошедших путь от младших до главных специалистов.</p>
+                    </div>
+                    <div class="flex flex-col ">
+                        <div class="flex items-center">
+                            <div class="w-[27px] h-[27px] rounded-[50%] bg-[#4ABCEC] flex justify-center items-center">
+                                <h1>10</h1>
+                            </div>
+                            <h1>Введение. </h1>
+                        </div>
+                        <p class="xl:w-[1000px] xl:pl-6">В этой секции, мы познакомимся с историей человека, который переквалифицировался в специалиста по искусственному интеллекту и отвечаем на вопрос: "Стоит ли это того, чтобы потратить 2 года на изучение искусственного интеллекта?" Также, мы разберём уроки, усвоенные специалистами, прошедших путь от младших до главных специалистов.</p>
+                    </div>
+                    <div class="flex flex-col ">
+                        <div class="flex items-center">
+                            <div class="w-[27px] h-[27px] rounded-[50%] bg-[#4ABCEC] flex justify-center items-center">
+                                <h1>11</h1>
+                            </div>
+                            <h1>Введение. </h1>
+                        </div>
+                        <p class="xl:w-[1000px] xl:pl-6">В этой секции, мы познакомимся с историей человека, который переквалифицировался в специалиста по искусственному интеллекту и отвечаем на вопрос: "Стоит ли это того, чтобы потратить 2 года на изучение искусственного интеллекта?" Также, мы разберём уроки, усвоенные специалистами, прошедших путь от младших до главных специалистов.</p>
+                    </div>
+                      <div class="flex items-center justify-between w-[350px] xl:w-[1200px] h-[56px] bg-[#073447] p-10">
+                        <h1 class="w-[20px] h-[20px] rounded-[50%] bg-[#00E0FF]"></h1>
+                        <h1>AI - Junior Level.  Продолжительность 1 год </h1>
+                        <h1 class="w-[32px] h-[32px] rounded-1xl flex justify-center items-center bg-[#1F4D606E]">↑</h1>
+                    </div>
+                     <div class="flex items-center justify-between w-[350px] xl:w-[1200px] h-[56px] bg-[#073447] p-10">
+                        <h1 class="w-[20px] h-[20px] rounded-[50%] bg-[#00E0FF]"></h1>
+                        <h1>AI - Junior Level.  Продолжительность 1 год </h1>
+                        <h1 class="w-[32px] h-[32px] rounded-1xl flex justify-center items-center bg-[#1F4D606E]">↑</h1>
+                    </div>
+                     <div class="flex items-center justify-between w-[350px] xl:w-[1200px] h-[56px] bg-[#073447] p-10">
+                        <h1 class="w-[20px] h-[20px] rounded-[50%] bg-[#00E0FF]"></h1>
+                        <h1>AI - Junior Level.  Продолжительность 1 год </h1>
+                        <h1 class="w-[32px] h-[32px] rounded-1xl flex justify-center items-center bg-[#1F4D606E]">↑</h1>
+                    </div>
+                </section>
+                <section style="background-image: url(./Фон\ \(2\).png);background-size: cover;height: 200vh;background-attachment: fixed;display: flex ;align-items: center;justify-content: space-between;" class="flex-col xl:flex-row pt-100">
+                    <aside class="flex flex-col gap-10 text-white xl:w-[500px] xl:p-10 w-[300px]">
+                        <h1 class="text-6xl">Автор курса </h1>
+                        <p>Основателем курса является Владимир Ким, действующий и ведущий специалист в области искусственного интеллекта в Южной Корее, который разрабатывал системы искусственного интеллекта для компаний Samsung SDS, LG science park и LG digital park. </p>
+                        <p>На данный момент, Владимир занимается разработкой виртуальных сенсоров на основе нейронных сетей. </p>
+                        <p>Является одним из авторов диссертации об обработке больших данных для Южнокорейского института по развитию Интернета. </p>
+                        <p>Действующий член ассоциации разработчиков программного обеспечения в Южной Корее. </p>
+                        <p>Активно участвует в R&D проектах по внедрению искусственного интеллекта для государственных предприятий Южной Кореи.</p>
+                    </aside>
+                    <div class="mt-[400px] mr-[400px] text-white">
+                        <h1 class="text-[#00E0FF] text-4xl">Владимир Ким</h1>
+                        <p>Ведущий специалист</p>
+                    </div>
+                </section>
+                <section class="bg-gradient-to-r from-[#022335] to-[#0C373D] h-[150vh] xl:h-[100vh]">
+                    <div class="flex justify-between items-center xl:p-10 text-white">
+                        <h1 class="text-6xl">Объявления школы</h1>
+                        <button class="w-[213px] h-[60px] rounded-2xl bg-transparent border-2 border-[#00E0FF] text-[#00E0FF]">Все объявления</button>
+                    </div>
+                    <div class="text-white flex justify-evenly gap-10 overflow-auto">
+                        <div>
+                            <
+                        </div>
+                        <article class="flex flex-col gap-5">
+                            <img src="./Rectangle 4 (6).png" class="w-[387px] h-[236px]">
+                            <h1>Заголовок объявления из несколькиз слов</h1>
+                            <p>Искусственный интеллект - это не одна дисциплина,<br> как думают многие, а совокупность различных <br> между </p>
+                            <a href="./text.html" class="text-[#4ABCEC]">Подробнее</a>
+                        </article>
+                        <article class="flex flex-col gap-5">
+                            <img src="./Rectangle 4 (7).png" class="w-[387px] h-[236px]">
+                            <h1>Заголовок объявления из несколькиз слов</h1>
+                            <p>Искусственный интеллект - это не одна дисциплина,<br> как думают многие, а совокупность различных <br> между </p>
+                            <a href="./text.html" class="text-[#4ABCEC]">Подробнее</a>
+                        </article>
+                        <article class="flex flex-col gap-5">
+                            <img src="./Rectangle 4 (8).png" class="w-[387px] h-[236px]">
+                            <h1>Заголовок объявления из несколькиз слов</h1>
+                            <p>Искусственный интеллект - это не одна дисциплина,<br> как думают многие, а совокупность различных <br> между </p>
+                            <a href="./text.html" class="text-[#4ABCEC]">Подробнее</a>
+                        </article>
+                        <article class="flex flex-col gap-5">
+                            <img src="./Rectangle 4 (9).png" class="w-[387px] h-[236px]">
+                            <h1>Заголовок объявления из несколькиз слов</h1>
+                            <p>Искусственный интеллект - это не одна дисциплина,<br> как думают многие, а совокупность различных <br> между </p>
+                            <a href="./text.html" class="text-[#4ABCEC]">Подробнее</a>
+                        </article>
+                    </div>
+                </section>
+                                <section class="bg-gradient-to-r from-[#022335] to-[#0C373D] h-[150vh] xl:h-[100vh]">
+                    <div class="flex justify-between items-center xl:p-10 text-white">
+                        <h1 class="text-6xl">Вакансии</h1>
+                        <button class="w-[213px] h-[60px] rounded-2xl bg-transparent border-2 border-[#00E0FF] text-[#00E0FF]">Все Вакансии</button>
+                    </div>
+                    <div class="text-white flex justify-evenly gap-10 overflow-auto">
+                        <div>
+                            <
+                        </div>
+                          <article class="flex flex-col gap-5">
+                            <img src="./Rectangle 4 (9).png" class="w-[387px] h-[236px]">
+                            <h1>Заголовок объявления из несколькиз слов</h1>
+                            <p>Искусственный интеллект - это не одна дисциплина,<br> как думают многие, а совокупность различных <br> между </p>
+                            <a href="./text.html" class="text-[#4ABCEC]">Подробнее</a>
+                        </article>
+                        <article class="flex flex-col gap-5">
+                            <img src="./Rectangle 4 (6).png" class="w-[387px] h-[236px]">
+                            <h1>Заголовок объявления из несколькиз слов</h1>
+                            <p>Искусственный интеллект - это не одна дисциплина,<br> как думают многие, а совокупность различных <br> между </p>
+                            <a href="./text.html" class="text-[#4ABCEC]">Подробнее</a>
+                        </article>
+                        <article class="flex flex-col gap-5">
+                            <img src="./Rectangle 4 (8).png" class="w-[387px] h-[236px]">
+                            <h1>Заголовок объявления из несколькиз слов</h1>
+                            <p>Искусственный интеллект - это не одна дисциплина,<br> как думают многие, а совокупность различных <br> между </p>
+                            <a href="./text.html" class="text-[#4ABCEC]">Подробнее</a>
+                        </article>
+                        <article class="flex flex-col gap-5">
+                            <img src="./Rectangle 4 (7).png" class="w-[387px] h-[236px]">
+                            <h1>Заголовок объявления из несколькиз слов</h1>
+                            <p>Искусственный интеллект - это не одна дисциплина,<br> как думают многие, а совокупность различных <br> между </p>
+                            <a href="./text.html" class="text-[#4ABCEC]">Подробнее</a>
+                        </article>
+                    </div>
+                </section>
+                </main>
+                <footer class="bg-gradient-to-r from-[#022335] to-[#043A41] text-white flex-col">
+                    <div class="flex justify-evenly bg-gradient-to-r from-[#022335] to-[#043A41] text-white flex-col xl:flex-row">
+                        <img src="./Слой 2.png" alt="">
+                         <div class="flex flex-col gap-10">
+                            <div class="flex items-center gap-10">
+                                <h1 class="flex items-center gap-10">
+                                    <img src="./icons8_secured_letter 1.png" alt="">
+                                    veravlaedu@gmail.com 
+                                </h1>
+                                <h1 class="flex items-center gap-10">
+                                    <img src="./icons8_phone_2 1.png" alt="">
+                                    + 82 (10) 7526-9192 
+                                </h1>
+                            </div>
+                            <div class="flex items-center gap-10">
+                                <h1>Мы в соц сетях</h1>
+                                <img src="./icons8_facebook_f_1 1.png" alt="">
+                                <img src="./icons8_facebook_messenger 1.png" alt="">
+                                <img src="./icons8_youtube_1 1.png" alt="">
+                                <img src="./icons8_whatsapp_1 1.png" alt="">
+                                <img src="./ico cacao.png" alt="">
+                            </div>
+                         </div>
+                    </div>
+                    <div class="flex justify-center mt-[100px]">
+                     <h1>Copyright © 2021 VeraVla edu.  All rights reserved</h1>
+                    </div>
+                    <div class="flex items-center justify-end p-10">
+                        <h1>developed by afreeca</h1>
+                        <img src="./afreeca-logo 1.png" alt="">
+                    </div>
+                </footer>
+            </body>
+            </html>

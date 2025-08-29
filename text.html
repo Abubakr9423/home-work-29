@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reversed Gap Circle Checkbox</title>
+  <style>
+    body {
+      background-color: #083c45;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .checkbox-container {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .circle-path {
+      stroke: url(#grad);
+      stroke-width: 14;
+      fill: none;
+      stroke-dasharray: 565;
+      stroke-dashoffset: 170; /* ~30% gap */
+      transition: stroke-dashoffset 0.4s ease;
+      transform: rotate(180deg); /* flips the arc */
+      transform-origin: center;
+    }
+
+    .checkmark-path {
+      stroke: url(#grad);
+      stroke-width: 14;
+      fill: none;
+      stroke-dasharray: 90;
+      stroke-dashoffset: 90;
+      transition: stroke-dashoffset 0.4s ease;
+    }
+
+    input[type="checkbox"]:checked ~ svg .checkmark-path {
+      stroke-dashoffset: 0;
+    }
+
+    input[type="checkbox"]:checked ~ svg .circle-path {
+      stroke-dashoffset: 0;
+    }
+  </style>
+</head>
+<body>
+  <label class="checkbox-container">
+    <input type="checkbox" id="fancyCheck" />
+    <svg viewBox="0 0 160 160">
+      <defs>
+        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00bcd4" />
+          <stop offset="100%" stop-color="#2196f3" />
+        </linearGradient>
+      </defs>
+      <!-- Arc rotated to shift gap to opposite side -->
+      <path class="circle-path" d="M80,10 A70,70 0 1,1 30,130" />
+      <!-- Checkmark -->
+      <path class="checkmark-path" d="M50,80 L70,100 L110,60" />
+    </svg>
+  </label>
+</body>
+</html>
